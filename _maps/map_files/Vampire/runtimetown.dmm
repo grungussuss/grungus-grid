@@ -1,4 +1,16 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/item/food/grown/grapes,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/techshop)
+"ab" = (
+/obj/item/stack/sheet/mineral/sandstone/thirty,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/techshop)
+"ac" = (
+/obj/ritual_rune/setite/akhu/typhon_brew,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/techshop)
 "ad" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
@@ -8,10 +20,28 @@
 	},
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/pacificheights)
+"ae" = (
+/obj/item/reagent_containers/cup/glass/bottle/beer,
+/obj/item/reagent_containers/cup/glass/bottle/beer,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/techshop)
+"af" = (
+/obj/machinery/sprinkler/area_managed,
+/obj/item/reagent_containers/cup/glass/bottle/beer,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/techshop)
+"ag" = (
+/obj/item/reagent_containers/cup/glass/bottle/beer,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/techshop)
 "ah" = (
 /obj/effect/turf_decal/bordur/corner,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
+"ai" = (
+/obj/item/reagent_containers/blood/vitae,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/techshop)
 "an" = (
 /obj/structure/vampfence/corner/rich{
 	dir = 8
@@ -4119,10 +4149,10 @@ pN
 Jo
 EL
 Id
-ho
+af
+ae
 Id
-Id
-Id
+aa
 Id
 yw
 Id
@@ -4187,11 +4217,11 @@ pN
 Od
 EL
 bB
+ag
+ae
 Id
-Id
-Id
-Id
-Id
+aa
+aa
 Id
 Id
 Ev
@@ -4257,9 +4287,9 @@ SK
 CB
 Id
 Id
+ac
 Id
-Id
-Id
+ab
 Id
 Id
 ZU
@@ -4327,7 +4357,7 @@ Id
 Id
 Id
 Id
-Id
+ab
 Id
 Id
 Ev
@@ -4391,8 +4421,8 @@ pN
 pN
 pN
 Id
-Id
-Id
+ai
+ai
 aK
 xZ
 Id
@@ -4459,8 +4489,8 @@ pN
 rK
 bC
 Id
-Id
-Id
+ai
+ai
 Id
 Id
 Id
