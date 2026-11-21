@@ -2,24 +2,7 @@
 #define RITUAL_BOTCH "ritual_botch"
 #define RITUAL_FAIL "ritual_fail"
 
-/obj/ritual_rune/setite
-	name = "setite rune"
-	/// assoc list of k = item typepath, v = amount
-	sacrifices = list() //for clarity
-	/// assoc list of reagents sacrifices required for the ritual, k = reagent typepath, v = amount.
-	var/list/reagent_sacrifices = list()
-	/// list of items required as catalysts, these are not used.
-	var/list/catalysts = list()
-
-/obj/ritual_rune/setite/akhu
-	name = "akhu rune"
-	desc = ""
-	color = rgb(143, 143, 143)
-	word = "placeholder"
-	required_discipline = /datum/discipline/serpentis
-	activation_color = rgb(255, 255, 255)
-
-/obj/ritual_rune/setite/make_feedback(list/input)
+proc/make_feedback(list/input)
 
 	var/list/form_string = list()
 
@@ -36,6 +19,23 @@
 		final_string += "\n"
 
 		return(final_string)
+
+/obj/ritual_rune/setite
+	name = "setite rune"
+	/// assoc list of k = item typepath, v = amount
+	sacrifices = list() //for clarity
+	/// assoc list of reagents sacrifices required for the ritual, k = reagent typepath, v = amount.
+	var/list/reagent_sacrifices = list()
+	/// list of items required as catalysts, these are not used.
+	var/list/catalysts = list()
+
+/obj/ritual_rune/setite/akhu
+	name = "akhu rune"
+	desc = ""
+	color = rgb(143, 143, 143)
+	word = "placeholder"
+	required_discipline = /datum/discipline/serpentis
+	activation_color = rgb(255, 255, 255)
 
 /obj/ritual_rune/setite/attack_hand(mob/user)
 	//. = ..() //so it really sucks that I gotta override this, but there is no other way to make this modular, so I guess we're living without fingerprints.
