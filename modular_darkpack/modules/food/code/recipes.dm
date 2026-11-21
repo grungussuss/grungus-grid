@@ -1,3 +1,4 @@
+/* CG edit - setite rituals
 /datum/crafting_recipe/typhon_brew
 	name = "Typhon's Brew"
 	reqs = list(/obj/item/reagent_containers/cup/glass/bottle/beer/vampire = 1, /datum/reagent/blood/vitae = 200)
@@ -14,3 +15,4 @@
 	var/datum/splat/vampire/vampire = get_splat_with_discipline(user)
 	if(!vampire?.get_discipline(/datum/discipline/serpentis))
 		return FALSE
+*/

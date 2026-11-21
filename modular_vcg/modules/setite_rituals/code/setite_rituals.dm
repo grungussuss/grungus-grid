@@ -19,6 +19,24 @@
 	required_discipline = /datum/discipline/serpentis
 	activation_color = rgb(255, 255, 255)
 
+/obj/ritual_rune/setite/make_feedback(list/input)
+
+	var/list/form_string = list()
+
+	form_string += "------------------------------------"
+
+	form_string += input
+
+	form_string += "------------------------------------"
+	form_string += "\n"
+
+	var/final_string = ""
+
+	for(var/str as anything in form_string)
+		final_string += "\n"
+
+		return(final_string)
+
 /obj/ritual_rune/setite/attack_hand(mob/user)
 	//. = ..() //so it really sucks that I gotta override this, but there is no other way to make this modular, so I guess we're living without fingerprints.
 	if(activated)
@@ -151,34 +169,42 @@
 	if(sacrifices_left.len || reagent_sacrifices_left.len || catalysts_left.len)
 
 	// generate feedback for what's missing
-		var/list/form_string = list()
+		var/feedback = ""
 
 		if(reagent_sacrifices_left.len)
-			form_string += "------------------------------------"
-			form_string += "Not enough reagents: "
+
+			var/list/strings = list()
+
+			strings += "Not enough reagents: "
+
 			for(var/datum/reagent/reagent_sacrifice as anything in reagent_sacrifices_left)
-				form_string += "- [reagent_sacrifices_left[reagent_sacrifice]] units of [reagent_sacrifice.name]"
+				strings += "- [reagent_sacrifices_left[reagent_sacrifice]] units of [reagent_sacrifice.name]"
+
+			feedback += make_feedback(strings)
+
 		if(sacrifices_left.len)
-			form_string += "------------------------------------"
-			form_string += "Not enough material sacrifices: "
+
+			var/list/strings = list()
+
+			strings += "Not enough material sacrifices: "
+
 			for(var/obj/sacrifice as anything in sacrifices_left)
-				form_string += "- [sacrifices_left[sacrifice]] of [sacrifice.name]"
+				strings += "- [sacrifices_left[sacrifice]] of [sacrifice.name]"
+
+			feedback += make_feedback(strings)
+
 		if(catalysts_left.len)
-			form_string += "------------------------------------"
-			form_string += "Catalysts missing: "
+
+			var/list/strings = list()
+
+			strings += "Catalysts missing: "
+
 			for(var/obj/catalyst as anything in catalysts_left)
-				form_string += "- [catalyst.name]"
+				strings += "- [catalyst.name]"
 
-		form_string += "------------------------------------"
-		form_string += "\n"
+			feedback += make_feedback(strings)
 
-		var/final_string = ""
-
-		for(var/str as anything in form_string)
-			final_string += span_warning(str)
-			final_string += "\n"
-
-		to_chat(user, final_string)
+		to_chat(user, span_warning(feedback))
 
 		return FALSE
 
@@ -227,35 +253,6 @@
 /obj/ritual_rune/setite/check_and_consume_sacrifices(mob/user) // overriding this because I want a framework for using liquids, but don't want to touch non modular files.
 
 	return ritual_procedures(user)
-
-/obj/item/typhon_wort
-	name = "typhon wort"
-	desc = "Unfermented beer. To finish the process, pour this inside a wooden barrel."
-	icon = 'icons/obj/service/hydroponics/harvest.dmi'
-	icon_state = "grapes"
-	color = "#8f0388"
-
-/obj/ritual_rune/setite/akhu/typhon_brew
-	name = "Typhon brew rune"
-	desc = ""
-	word = null
-	sacrifices = list(\
-		/obj/item/food/grown/grapes = 1,\
-		)
-	reagent_sacrifices = list(\
-		/datum/reagent/consumable/ethanol/beer = 30,\
-		/datum/reagent/blood/vitae = 100,\
-		)
-	catalysts = list(
-		/obj/item/stack/sheet/mineral/sandstone,\
-	)
-
-/obj/ritual_rune/setite/akhu/typhon_brew/ritual_success()
-	. = ..()
-	for(var/i in 1 to 4)
-		var/obj/item/typhon_wort/wort = new(get_turf(src))
-		wort.pixel_w += rand(-10, 10)
-		wort.pixel_z += rand(-10, 10)
 
 #undef RITUAL_SUCCESS
 #undef RITUAL_BOTCH
