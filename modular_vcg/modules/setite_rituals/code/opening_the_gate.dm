@@ -15,7 +15,6 @@
 		if(istype(shrine))
 
 			var/feedback = make_feedback(list("There is a blasphemous shrine too close!"))
-=
 			to_chat(user, span_warning(feedback))
 			return FALSE
 
@@ -28,7 +27,7 @@
 		var/list/form_string = list()
 
 
-		feedback = make_feedback(list("Human sacrifice missing: "))
+		var/feedback = make_feedback(list("Human sacrifice missing: "))
 
 		to_chat(user, span_danger(feedback))
 
